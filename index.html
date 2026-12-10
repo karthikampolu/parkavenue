@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Park Avenue | Fragrances</title>
+  <meta name="description" content="Park Avenue fragrances for the modern gentleman. Discover the collection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav-logo">PARK <span>AVENUE</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#collection">Collection</a>
+      <a href="#spotlight">Signature</a>
+      <a href="#notes">Notes</a>
+      <a href="#story">Story</a>
+    </nav>
+    <a href="#collection" class="btn btn-ghost nav-cta">Shop Now</a>
+    <button class="nav-burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
+  </header>
+
+  <!-- ============ HERO: SPRAY INTRO ============ -->
+  <section class="hero" id="top">
+    <canvas id="sprayCanvas" class="spray-canvas" aria-hidden="true"></canvas>
+    <div class="hero-glow"></div>
+
+    <div class="hero-inner">
+      <div class="hero-bottle-wrap">
+        <div class="hero-bottle">
+          <img src="images/conquer.png" alt="Park Avenue Conquer Eau de Parfum" />
+        </div>
+        <div class="bottle-reflection"></div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow hero-fade" style="--d:0">Eau de Parfum &middot; For Men</p>
+        <h1 class="hero-title" id="heroTitle" aria-label="Park Avenue">PARK AVENUE</h1>
+        <p class="hero-sub hero-fade" style="--d:1">Make every entrance unforgettable.</p>
+        <div class="hero-actions hero-fade" style="--d:2">
+          <a href="#collection" class="btn btn-gold">Explore the Collection</a>
+          <a href="#spotlight" class="btn btn-ghost">Discover Conquer</a>
+        </div>
+      </div>
+    </div>
+
+    <a href="#marquee" class="scroll-cue hero-fade" style="--d:3" aria-label="Scroll down">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" id="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Crafted for the Modern Gentleman</span><i>&#9670;</i>
+      <span>Long Lasting Eau de Parfum</span><i>&#9670;</i>
+      <span>Bold. Refined. Unmistakable.</span><i>&#9670;</i>
+      <span>Crafted for the Modern Gentleman</span><i>&#9670;</i>
+      <span>Long Lasting Eau de Parfum</span><i>&#9670;</i>
+      <span>Bold. Refined. Unmistakable.</span><i>&#9670;</i>
+    </div>
+  </div>
+
+  <!-- ============ COLLECTION ============ -->
+  <section class="section collection" id="collection">
+    <div class="section-head reveal">
+      <p class="eyebrow">The Collection</p>
+      <h2>A scent for every <em>chapter</em></h2>
+      <p class="lead">From crisp morning citrus to deep evening woods. Find the signature that speaks before you do.</p>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="fresh">Fresh</button>
+      <button class="chip" data-filter="woody">Woody</button>
+      <button class="chip" data-filter="gift">Gift Sets</button>
+    </div>
+
+    <div class="grid" id="productGrid"><!-- rendered by script.js --></div>
+  </section>
+
+  <!-- ============ SPOTLIGHT ============ -->
+  <section class="section spotlight" id="spotlight">
+    <div class="spotlight-bg-word" aria-hidden="true">CONQUER</div>
+    <div class="spotlight-inner">
+      <div class="spotlight-visual reveal">
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+        <div class="spotlight-bottle" id="spotlightBottle">
+          <img src="images/conquer.png" alt="Park Avenue Conquer Eau de Parfum bottle" loading="lazy" />
+        </div>
+      </div>
+      <div class="spotlight-copy">
+        <p class="eyebrow reveal">Signature Edition</p>
+        <h2 class="reveal">Conquer</h2>
+        <p class="lead reveal">Bold, confident and built to last. Bright citrus meets exotic spice, then settles into a warm woody vanilla that stays with you all day.</p>
+        <ul class="stats reveal">
+          <li><strong data-count="100">0</strong><span>ml Eau de Parfum</span></li>
+          <li><strong data-count="3">0</strong><span>Layers of notes</span></li>
+          <li><strong data-count="6">0</strong><span>Signatures in the range</span></li>
+        </ul>
+        <a href="#collection" class="btn btn-gold reveal">Shop Conquer</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NOTES PYRAMID ============ -->
+  <section class="section notes" id="notes">
+    <div class="section-head reveal">
+      <p class="eyebrow">Anatomy of a Fragrance</p>
+      <h2>Three layers. <em>One story.</em></h2>
+      <p class="lead">Inside Conquer, from the first spray to the last trace.</p>
+    </div>
+
+    <div class="pyramid">
+      <article class="tier reveal" style="--accent:#f2c46b">
+        <div class="tier-orb"><span>01</span></div>
+        <div>
+          <h3>Top Notes</h3>
+          <p>The first impression. A bright burst of citrus that greets the room the moment you arrive.</p>
+          <div class="tags"><span>Citrus</span></div>
+        </div>
+      </article>
+      <article class="tier reveal" style="--accent:#b98bd6">
+        <div class="tier-orb"><span>02</span></div>
+        <div>
+          <h3>Heart Notes</h3>
+          <p>The character. Exotic spice gives the blend its warmth and its edge.</p>
+          <div class="tags"><span>Exotic Spice</span></div>
+        </div>
+      </article>
+      <article class="tier reveal" style="--accent:#b07a45">
+        <div class="tier-orb"><span>03</span></div>
+        <div>
+          <h3>Base Notes</h3>
+          <p>The memory. A smooth woody vanilla that lingers long after you have left.</p>
+          <div class="tags"><span>Woody Vanilla</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <section class="section story" id="story">
+    <div class="story-inner">
+      <p class="eyebrow reveal">Our Story</p>
+      <blockquote class="story-quote" id="storyQuote">
+        Style is not what you wear. It is what people remember when you have left the room.
+      </blockquote>
+      <div class="story-cols">
+        <div class="reveal">
+          <h4>Crafted with intent</h4>
+          <p>Every blend is built around a single idea of the man who wears it: assured, polished and always moving forward.</p>
+        </div>
+        <div class="reveal">
+          <h4>Made to last</h4>
+          <p>Concentrated Eau de Parfum formulations designed to carry you from the first meeting to the last call.</p>
+        </div>
+        <div class="reveal">
+          <h4>Designed to gift</h4>
+          <p>Statement bottles and premium packaging, ready for birthdays, anniversaries and every reason in between.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GIFT CTA ============ -->
+  <section class="section gift">
+    <div class="gift-card reveal">
+      <div class="gift-visual">
+        <img src="images/giftset.png" alt="Park Avenue Luxury Perfume Gift Set with four 20 ml bottles" loading="lazy" />
+      </div>
+      <div class="gift-copy">
+        <p class="eyebrow">Luxury Perfume Gift Set</p>
+        <h2>Four icons. <em>One box.</em></h2>
+        <p>Harmony, Euphoria, Conquer and Discoverer in 20 ml bottles, together in a signature gift box.</p>
+        <a href="#collection" class="btn btn-gold">Gift Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section class="section newsletter">
+    <div class="newsletter-inner reveal">
+      <h2>Be the first to <em>know</em></h2>
+      <p>New launches, limited editions and members-only offers.</p>
+      <form class="news-form" id="newsForm">
+        <input type="email" required placeholder="Your email address" aria-label="Email address" />
+        <button class="btn btn-gold" type="submit">Subscribe</button>
+      </form>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <a href="#top" class="nav-logo">PARK <span>AVENUE</span></a>
+      <div class="footer-links">
+        <div><h5>Shop</h5><a href="#collection">Perfumes</a><a href="#collection">Gift Sets</a><a href="#collection">New Arrivals</a></div>
+        <div><h5>Brand</h5><a href="#story">Our Story</a><a href="#notes">Fragrance Notes</a><a href="#spotlight">Conquer</a></div>
+        <div><h5>Help</h5><a href="#">Contact</a><a href="#">Shipping</a><a href="#">Returns</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Park Avenue. All rights reserved.</span>
+      <span>Crafted for the modern gentleman.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
