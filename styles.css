@@ -496,3 +496,36 @@ a.card-visual { cursor: pointer; }
   .mini img { height: 110px; }
   .mini-name { font-size: 18px; }
 }
+
+/* ---------- MRP, discount and price drop ---------- */
+.price-box { display: flex; flex-direction: column; gap: 4px; }
+.price-top { display: flex; align-items: center; gap: 8px; }
+.mrp { position: relative; color: var(--muted); font-size: 14px; }
+.mrp::after {
+  content: ""; position: absolute; left: -2px; right: -2px; top: 52%; height: 1.5px;
+  background: #e0675a; transform: scaleX(0); transform-origin: left center;
+}
+.off {
+  font: 600 10px/1 var(--sans); letter-spacing: .12em; padding: 4px 7px;
+  color: #ffb3a8; background: rgba(224,103,90,.16); border: 1px solid rgba(224,103,90,.45);
+  opacity: 0; transform: scale(.6);
+}
+.price-box .price { display: inline-block; opacity: 0; transform: translateY(-22px); }
+
+/* plays when the card / section scrolls into view, and on product pages */
+.in .mrp::after, .pd .mrp::after { animation: strike .45s var(--ease) .45s forwards; }
+.in .price-box .price, .pd .price-box .price { animation: priceDrop .8s cubic-bezier(.34,1.56,.64,1) .85s forwards; }
+.in .off, .pd .off { animation: offPop .5s cubic-bezier(.34,1.56,.64,1) 1.35s forwards; }
+@keyframes strike { to { transform: scaleX(1); } }
+@keyframes priceDrop { to { opacity: 1; transform: none; } }
+@keyframes offPop { to { opacity: 1; transform: none; } }
+
+/* feature section and banner */
+.price-tag .price-box { margin-bottom: 26px; }
+.price-tag .mrp { font-size: 18px; }
+.price-tag .price { font: 500 46px/1 var(--serif); color: var(--gold-hi); }
+.pd-buy .mrp { font-size: 17px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mrp::after, .off, .price-box .price { opacity: 1 !important; transform: none !important; }
+}

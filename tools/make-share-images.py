@@ -59,7 +59,18 @@ for p in data:
     d.text((x, 195), p["name"], font=name_font, fill=cream)
     d.text((x, 300), p["size"], font=sans(30), fill=muted)
     d.line((x, 362, x + 90, 362), fill=gold, width=2)
-    d.text((x, 385), "\u20b9" + str(p["price"]), font=sans_b(64), fill=(243, 217, 139))
+    price_txt = "\u20b9" + str(p["price"]); pf = sans_b(64)
+    d.text((x, 385), price_txt, font=pf, fill=(243, 217, 139))
+    if p.get("mrp", 0) > p["price"]:
+        mx = x + d.textlength(price_txt, font=pf) + 22
+        mrp_txt = "\u20b9" + str(p["mrp"]); mf = sans(32)
+        d.text((mx, 412), mrp_txt, font=mf, fill=muted)
+        mw = d.textlength(mrp_txt, font=mf)
+        d.line((mx - 2, 433, mx + mw + 2, 433), fill=(224, 103, 90), width=3)
+        off = f"{round((1 - p['price'] / p['mrp']) * 100)}% OFF"; of = sans_b(22)
+        ox = mx + mw + 18
+        d.rectangle((ox, 412, ox + d.textlength(off, font=of) + 20, 448), outline=(224, 103, 90), width=2, fill=(52, 24, 22))
+        d.text((ox + 10, 415), off, font=of, fill=(255, 179, 168))
     d.text((x, 480), "Order on WhatsApp", font=sans(26), fill=muted)
 
     path = os.path.join(OUT, p["key"] + ".jpg")
@@ -84,7 +95,7 @@ def centered(text, f, y, fill, spacing=0):
         d.text(((W - d.textlength(text, font=f)) / 2, y), text, font=f, fill=fill)
 
 centered("PARK AVENUE", serif(64), 34, cream, spacing=10)
-centered("PERFUMES  ·  BODY SPRAYS  ·  ORDER ON WHATSAPP", sans(22), 118, gold)
+centered("UP TO 29% OFF MRP  ·  ORDER ON WHATSAPP", sans(22), 118, gold)
 
 slot_w = W // len(data); prod_h = 330; top = 168
 for i, p in enumerate(data):
@@ -98,8 +109,13 @@ for i, p in enumerate(data):
     bg.paste(prod, (cx - prod.width // 2, top), prod)
     nf = serif(32)
     d.text((cx - d.textlength(p["name"], font=nf) / 2, top + prod_h + 22), p["name"], font=nf, fill=cream)
-    price = "₹" + str(p["price"]); pf = sans_b(28)
-    d.text((cx - d.textlength(price, font=pf) / 2, top + prod_h + 66), price, font=pf, fill=(243, 217, 139))
+    price = "\u20b9" + str(p["price"]); pf = sans_b(28)
+    mrp = "\u20b9" + str(p.get("mrp", p["price"])); mf = sans(22)
+    pw, mw, gap = d.textlength(price, font=pf), d.textlength(mrp, font=mf), 12
+    sx = cx - (pw + gap + mw) / 2; y = top + prod_h + 66
+    d.text((sx, y), price, font=pf, fill=(243, 217, 139))
+    d.text((sx + pw + gap, y + 6), mrp, font=mf, fill=muted)
+    d.line((sx + pw + gap - 2, y + 21, sx + pw + gap + mw + 2, y + 21), fill=(224, 103, 90), width=2)
 
 path = os.path.join(OUT, "home.jpg")
 bg.save(path, quality=88, optimize=True)

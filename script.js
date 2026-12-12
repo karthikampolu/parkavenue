@@ -22,6 +22,11 @@ grid.innerHTML = PERFUMES.map((p, i) => `
     </div>
   </article>`).join("");
 
+// Price boxes outside the cards (feature section, banner)
+document.querySelectorAll("[data-price]").forEach((el) => {
+  el.innerHTML = priceBox(PERFUMES.find((p) => p.key === el.dataset.price), 1);
+});
+
 bindBuyButtons(document);
 
 // Filters
