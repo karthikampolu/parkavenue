@@ -14,7 +14,7 @@
    so the product pages get the right WhatsApp preview picture.
    --------------------------------------------------------- */
 const WHATSAPP_NUMBER = "917997621439";
-const SITE_URL = "";
+const SITE_URL = "https://karthikampolu.github.io/parkavenue";
 
 /* ---------------------------------------------------------
    PRODUCTS
