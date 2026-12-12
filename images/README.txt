@@ -1,17 +1,13 @@
 Product photos (background removed, transparent PNG):
 
-  conquer.png   - Tira product listing
-  euphoria.png  - Tira product listing
-  harmony.png   - Tira product listing
-  giftset.png   - Tira product listing (Luxury Perfume Gift Set, 4 x 20 ml)
-  knight.png    - Apollo Pharmacy product listing
-  samurai.png   - Apollo Pharmacy product listing (bottle with box)
+  oud-legacy.png    - Myntra listing: Oud Legacy Eau de Parfum 20 ml
+  amazon-woods.png  - Flipkart listing: 4X Amazon Woods 120 ml
+  storm.png         - Amazon.in listing: Storm Premium Body Spray 150 ml (one can cropped from a 4-pack)
+  cool-blue.png     - Flipkart listing: Cool Blue Premium Body Spray 150 ml (one can cropped from a 3-pack)
 
 These are the brand's own product images taken from retailer pages. They are
 copyrighted: fine for a demo or portfolio, but a public launch needs the brand's
 approval (or official files from the brand's media kit, which can be dropped in
 under the same names).
 
-The hero animation splits conquer.png at 20.5% of its height (the cap). If you
-swap the hero bottle for a different photo, update .hb-body / .hb-cap clip-path
-and the .hb-nozzle position in styles.css.
+To add or rename products, edit the PERFUMES list at the top of script.js.

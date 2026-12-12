@@ -25,7 +25,7 @@
     <button class="nav-burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
   </header>
 
-  <!-- ============ HERO: SPRAY INTRO ============ -->
+  <!-- ============ HERO ============ -->
   <section class="hero" id="top">
     <canvas id="sprayCanvas" class="spray-canvas" aria-hidden="true"></canvas>
     <div class="hero-glow"></div>
@@ -33,18 +33,18 @@
     <div class="hero-inner">
       <div class="hero-bottle-wrap">
         <div class="hero-bottle">
-          <img src="images/conquer.png" alt="Park Avenue Conquer Eau de Parfum" />
+          <img src="images/oud-legacy.png" alt="Park Avenue Oud Legacy Eau de Parfum" />
         </div>
         <div class="bottle-reflection"></div>
       </div>
 
       <div class="hero-copy">
-        <p class="eyebrow hero-fade" style="--d:0">Eau de Parfum &middot; For Men</p>
+        <p class="eyebrow hero-fade" style="--d:0">Perfumes &middot; For Men</p>
         <h1 class="hero-title" id="heroTitle" aria-label="Park Avenue">PARK AVENUE</h1>
         <p class="hero-sub hero-fade" style="--d:1">Make every entrance unforgettable.</p>
         <div class="hero-actions hero-fade" style="--d:2">
           <a href="#collection" class="btn btn-gold">Explore the Collection</a>
-          <a href="#spotlight" class="btn btn-ghost">Discover Conquer</a>
+          <a href="#spotlight" class="btn btn-ghost">Discover Oud Legacy</a>
         </div>
       </div>
     </div>
@@ -71,14 +71,14 @@
     <div class="section-head reveal">
       <p class="eyebrow">The Collection</p>
       <h2>A scent for every <em>chapter</em></h2>
-      <p class="lead">From crisp morning citrus to deep evening woods. Find the signature that speaks before you do.</p>
+      <p class="lead">From a fresh morning spray to a rich evening oud. Find the signature that speaks before you do.</p>
     </div>
 
     <div class="filters reveal" id="filters">
       <button class="chip active" data-filter="all">All</button>
-      <button class="chip" data-filter="fresh">Fresh</button>
-      <button class="chip" data-filter="woody">Woody</button>
-      <button class="chip" data-filter="gift">Gift Sets</button>
+      <button class="chip" data-filter="edp">Eau de Parfum</button>
+      <button class="chip" data-filter="perfume">Perfume Spray</button>
+      <button class="chip" data-filter="spray">Body Spray</button>
     </div>
 
     <div class="grid" id="productGrid"><!-- rendered by script.js --></div>
@@ -86,25 +86,26 @@
 
   <!-- ============ SPOTLIGHT ============ -->
   <section class="section spotlight" id="spotlight">
-    <div class="spotlight-bg-word" aria-hidden="true">CONQUER</div>
+    <div class="spotlight-bg-word" aria-hidden="true">OUD</div>
     <div class="spotlight-inner">
       <div class="spotlight-visual reveal">
         <div class="orbit orbit-1"></div>
         <div class="orbit orbit-2"></div>
         <div class="spotlight-bottle" id="spotlightBottle">
-          <img src="images/conquer.png" alt="Park Avenue Conquer Eau de Parfum bottle" loading="lazy" />
+          <img src="images/oud-legacy.png" alt="Park Avenue Oud Legacy Eau de Parfum bottle" loading="lazy" />
         </div>
       </div>
       <div class="spotlight-copy">
         <p class="eyebrow reveal">Signature Edition</p>
-        <h2 class="reveal">Conquer</h2>
-        <p class="lead reveal">Bold, confident and built to last. Bright citrus meets exotic spice, then settles into a warm woody vanilla that stays with you all day.</p>
+        <h2 class="reveal">Oud Legacy</h2>
+        <p class="lead reveal">A pocket-sized Eau de Parfum with a rich oriental trail. Bergamot and citrus open with spicy accords, rose and jasmine warm the heart, and oud, patchouli and sandalwood leave a lasting legacy.</p>
         <ul class="stats reveal">
-          <li><strong data-count="100">0</strong><span>ml Eau de Parfum</span></li>
+          <li><strong data-count="20">0</strong><span>ml Eau de Parfum</span></li>
           <li><strong data-count="3">0</strong><span>Layers of notes</span></li>
-          <li><strong data-count="6">0</strong><span>Signatures in the range</span></li>
+          <li><strong data-count="4">0</strong><span>Signatures in the range</span></li>
         </ul>
-        <a href="#collection" class="btn btn-gold reveal">Shop Conquer</a>
+        <p class="price-tag reveal">&#8377;150<small>20 ml</small></p>
+        <a href="#collection" class="btn btn-whatsapp reveal" data-buy="oud-legacy">Buy Oud Legacy on WhatsApp</a>
       </div>
     </div>
   </section>
@@ -114,7 +115,7 @@
     <div class="section-head reveal">
       <p class="eyebrow">Anatomy of a Fragrance</p>
       <h2>Three layers. <em>One story.</em></h2>
-      <p class="lead">Inside Conquer, from the first spray to the last trace.</p>
+      <p class="lead">Inside Oud Legacy, from the first spray to the last trace.</p>
     </div>
 
     <div class="pyramid">
@@ -122,24 +123,24 @@
         <div class="tier-orb"><span>01</span></div>
         <div>
           <h3>Top Notes</h3>
-          <p>The first impression. A bright burst of citrus that greets the room the moment you arrive.</p>
-          <div class="tags"><span>Citrus</span></div>
+          <p>The first impression. Bright bergamot and citrus, sharpened with spicy accords.</p>
+          <div class="tags"><span>Bergamot</span><span>Citrus</span><span>Spicy Accords</span></div>
         </div>
       </article>
       <article class="tier reveal" style="--accent:#b98bd6">
         <div class="tier-orb"><span>02</span></div>
         <div>
           <h3>Heart Notes</h3>
-          <p>The character. Exotic spice gives the blend its warmth and its edge.</p>
-          <div class="tags"><span>Exotic Spice</span></div>
+          <p>The character. Rose and jasmine wrapped in warm spices.</p>
+          <div class="tags"><span>Rose</span><span>Jasmine</span><span>Warm Spices</span></div>
         </div>
       </article>
       <article class="tier reveal" style="--accent:#b07a45">
         <div class="tier-orb"><span>03</span></div>
         <div>
           <h3>Base Notes</h3>
-          <p>The memory. A smooth woody vanilla that lingers long after you have left.</p>
-          <div class="tags"><span>Woody Vanilla</span></div>
+          <p>The memory. Deep oud with patchouli and sandalwood that linger long after you have left.</p>
+          <div class="tags"><span>Oud (Agarwood)</span><span>Patchouli</span><span>Sandalwood</span></div>
         </div>
       </article>
     </div>
@@ -169,17 +170,17 @@
     </div>
   </section>
 
-  <!-- ============ GIFT CTA ============ -->
+  <!-- ============ OUD LEGACY BANNER ============ -->
   <section class="section gift">
     <div class="gift-card reveal">
-      <div class="gift-visual">
-        <img src="images/giftset.png" alt="Park Avenue Luxury Perfume Gift Set with four 20 ml bottles" loading="lazy" />
+      <div class="gift-visual bottle">
+        <img src="images/oud-legacy.png" alt="Park Avenue Oud Legacy Eau de Parfum 20 ml bottle" loading="lazy" />
       </div>
       <div class="gift-copy">
-        <p class="eyebrow">Luxury Perfume Gift Set</p>
-        <h2>Four icons. <em>One box.</em></h2>
-        <p>Harmony, Euphoria, Conquer and Discoverer in 20 ml bottles, together in a signature gift box.</p>
-        <a href="#collection" class="btn btn-gold">Gift Now</a>
+        <p class="eyebrow">The Perfect Gift</p>
+        <h2>Made to be <em>remembered.</em></h2>
+        <p>Oud Legacy comes in a pocket-sized 20 ml bottle and a premium box. Easy to carry, easy to gift, for birthdays, anniversaries and every reason in between.</p>
+        <a href="#collection" class="btn btn-whatsapp" data-buy="oud-legacy">Order on WhatsApp &middot; &#8377;150</a>
       </div>
     </div>
   </section>
@@ -202,8 +203,8 @@
     <div class="footer-top">
       <a href="#top" class="nav-logo">PARK <span>AVENUE</span></a>
       <div class="footer-links">
-        <div><h5>Shop</h5><a href="#collection">Perfumes</a><a href="#collection">Gift Sets</a><a href="#collection">New Arrivals</a></div>
-        <div><h5>Brand</h5><a href="#story">Our Story</a><a href="#notes">Fragrance Notes</a><a href="#spotlight">Conquer</a></div>
+        <div><h5>Shop</h5><a href="#collection">Eau de Parfum</a><a href="#collection">Perfume Spray</a><a href="#collection">Body Spray</a></div>
+        <div><h5>Brand</h5><a href="#story">Our Story</a><a href="#notes">Fragrance Notes</a><a href="#spotlight">Oud Legacy</a></div>
         <div><h5>Help</h5><a href="#">Contact</a><a href="#">Shipping</a><a href="#">Returns</a></div>
       </div>
     </div>
