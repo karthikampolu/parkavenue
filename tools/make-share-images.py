@@ -65,3 +65,42 @@ for p in data:
     path = os.path.join(OUT, p["key"] + ".jpg")
     bg.save(path, quality=88, optimize=True)
     print("wrote", os.path.relpath(path, ROOT))
+
+# ---------- Home page preview: the whole range in one picture ----------
+bg = Image.new("RGB", (W, H), (11, 11, 14))
+glow = Image.new("RGB", (W, H), (0, 0, 0))
+ImageDraw.Draw(glow).ellipse((150, 230, 1050, 760), fill=(110, 86, 40))
+bg = Image.blend(bg, glow.filter(ImageFilter.GaussianBlur(120)), 0.55)
+d = ImageDraw.Draw(bg)
+gold, cream, muted = (201, 164, 92), (241, 234, 217), (163, 157, 144)
+
+def centered(text, f, y, fill, spacing=0):
+    if spacing:
+        widths = [d.textlength(ch, font=f) for ch in text]
+        total = sum(widths) + spacing * (len(text) - 1); x = (W - total) / 2
+        for ch, w in zip(text, widths):
+            d.text((x, y), ch, font=f, fill=fill); x += w + spacing
+    else:
+        d.text(((W - d.textlength(text, font=f)) / 2, y), text, font=f, fill=fill)
+
+centered("PARK AVENUE", serif(64), 34, cream, spacing=10)
+centered("PERFUMES  ·  BODY SPRAYS  ·  ORDER ON WHATSAPP", sans(22), 118, gold)
+
+slot_w = W // len(data); prod_h = 330; top = 168
+for i, p in enumerate(data):
+    cx = slot_w * i + slot_w // 2
+    prod = Image.open(os.path.join(ROOT, p["img"])).convert("RGBA")
+    s = prod_h / prod.height
+    prod = prod.resize((max(1, round(prod.width * s)), prod_h), Image.LANCZOS)
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse((cx - prod.width // 2 - 10, top + prod_h - 14, cx + prod.width // 2 + 10, top + prod_h + 14), fill=(0, 0, 0, 170))
+    sh = sh.filter(ImageFilter.GaussianBlur(10)); bg.paste(sh, (0, 0), sh)
+    bg.paste(prod, (cx - prod.width // 2, top), prod)
+    nf = serif(32)
+    d.text((cx - d.textlength(p["name"], font=nf) / 2, top + prod_h + 22), p["name"], font=nf, fill=cream)
+    price = "₹" + str(p["price"]); pf = sans_b(28)
+    d.text((cx - d.textlength(price, font=pf) / 2, top + prod_h + 66), price, font=pf, fill=(243, 217, 139))
+
+path = os.path.join(OUT, "home.jpg")
+bg.save(path, quality=88, optimize=True)
+print("wrote", os.path.relpath(path, ROOT))
